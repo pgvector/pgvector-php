@@ -64,11 +64,16 @@ class SparseVector
                 $this->values[] = floatval($v);
             }
         }
+
+        $this->validate();
     }
 
     private function fromString(string $value): void
     {
         $parts = explode('/', $value, 2);
+        if (count($parts) != 2 || $parts[0][0] != '{' || $parts[0][-1] != '}') {
+            throw new \InvalidArgumentException('malformed sparsevec literal');
+        }
 
         $this->dimensions = intval($parts[1]);
         $this->indices = [];
@@ -82,6 +87,8 @@ class SparseVector
                 $this->values[] = floatval($ep[1]);
             }
         }
+
+        $this->validate();
     }
 
     public function __toString(): string
@@ -115,5 +122,32 @@ class SparseVector
             $result[$this->indices[$i]] = $this->values[$i];
         }
         return $result;
+    }
+
+    private function validate(): void
+    {
+        if ($this->dimensions < 0) {
+            throw new \InvalidArgumentException('negative dimensions');
+        }
+
+        foreach ($this->indices as $index) {
+            if ($index < 0 || $index >= $this->dimensions) {
+                throw new \InvalidArgumentException('index out of bounds');
+            }
+        }
+
+        for ($i = 0; $i < count($this->indices) - 1; $i++) {
+            if ($this->indices[$i] >= $this->indices[$i + 1]) {
+                if ($this->indices[$i] == $this->indices[$i + 1]) {
+                    throw new \InvalidArgumentException('duplicate index');
+                } else {
+                    throw new \InvalidArgumentException('index out of order');
+                }
+            }
+        }
+
+        if (in_array(0, $this->values)) {
+            throw new \InvalidArgumentException('zero value');
+        }
     }
 }

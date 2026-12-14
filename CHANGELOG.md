@@ -1,5 +1,6 @@
-## 0.2.3 (unreleased)
+## 0.3.0 (unreleased)
 
+- Improved validation for `SparseVector`
 - Fixed parsing for zero sparse vectors
 
 ## 0.2.2 (2025-02-15)
