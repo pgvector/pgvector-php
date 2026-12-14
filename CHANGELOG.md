@@ -1,3 +1,7 @@
+## 0.2.3 (unreleased)
+
+- Fixed parsing for zero sparse vectors
+
 ## 0.2.2 (2025-02-15)
 
 - Added support for Doctrine

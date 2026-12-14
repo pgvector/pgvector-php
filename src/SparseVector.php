@@ -74,11 +74,13 @@ class SparseVector
         $this->indices = [];
         $this->values = [];
 
-        $elements = explode(',', substr($parts[0], 1, -1));
-        foreach ($elements as $e) {
-            $ep = explode(':', $e, 2);
-            $this->indices[] = intval($ep[0]) - 1;
-            $this->values[] = floatval($ep[1]);
+        if (strlen($parts[0]) > 2) {
+            $elements = explode(',', substr($parts[0], 1, -1));
+            foreach ($elements as $e) {
+                $ep = explode(':', $e, 2);
+                $this->indices[] = intval($ep[0]) - 1;
+                $this->values[] = floatval($ep[1]);
+            }
         }
     }
 

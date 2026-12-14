@@ -37,6 +37,12 @@ final class SparseVectorTest extends TestCase
         $this->assertEquals([1, 2, 3], $embedding->values());
     }
 
+    public function testFromStringZero()
+    {
+        $embedding = new SparseVector('{}/3');
+        $this->assertEquals($embedding, new SparseVector([0, 0, 0]));
+    }
+
     public function testFromStringDimensions()
     {
         $this->expectException(InvalidArgumentException::class);
