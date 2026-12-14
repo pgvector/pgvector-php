@@ -47,7 +47,7 @@ final class HalfVectorTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Invalid text representation');
 
-        new HalfVector("tru");
+        new HalfVector('tru');
     }
 
     public function testEmptyArray()

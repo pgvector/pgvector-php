@@ -29,7 +29,7 @@ trait HasNeighbors
                 $op = '<%>';
                 break;
             default:
-                throw new \InvalidArgumentException("Invalid distance");
+                throw new \InvalidArgumentException('Invalid distance');
         }
         $wrapped = $query->getGrammar()->wrap($column);
         $order = "$wrapped $op ?";

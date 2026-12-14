@@ -14,7 +14,7 @@ class SparseVector
 
         if (is_string($value)) {
             if ($numArgs > 1) {
-                throw new \InvalidArgumentException("Extra argument");
+                throw new \InvalidArgumentException('Extra argument');
             }
 
             $this->fromString($value);
@@ -24,7 +24,7 @@ class SparseVector
             }
 
             if (!is_array($value)) {
-                throw new \InvalidArgumentException("Expected array");
+                throw new \InvalidArgumentException('Expected array');
             }
 
             if ($numArgs > 1) {

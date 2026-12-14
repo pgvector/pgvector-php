@@ -16,7 +16,7 @@ class Vector
             }
 
             if (!is_array($value) || !array_is_list($value)) {
-                throw new \InvalidArgumentException("Invalid text representation");
+                throw new \InvalidArgumentException('Invalid text representation');
             }
         } else {
             if ($value instanceof \SplFixedArray) {
@@ -24,11 +24,11 @@ class Vector
             }
 
             if (!is_array($value)) {
-                throw new \InvalidArgumentException("Expected array");
+                throw new \InvalidArgumentException('Expected array');
             }
 
             if (!array_is_list($value)) {
-                throw new \InvalidArgumentException("Expected array to be a list");
+                throw new \InvalidArgumentException('Expected array to be a list');
             }
         }
 

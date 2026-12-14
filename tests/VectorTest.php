@@ -47,7 +47,7 @@ final class VectorTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Invalid text representation');
 
-        new Vector("tru");
+        new Vector('tru');
     }
 
     public function testEmptyArray()
