@@ -2,7 +2,7 @@
 
 - Improved validation for `SparseVector`
 - Fixed parsing for zero sparse vectors
-- Dropped support for PHP < 8.2
+- Dropped support for PHP < 8.3
 - Dropped support for Laravel < 12
 
 ## 0.2.2 (2025-02-15)

@@ -7,7 +7,7 @@ jobs:
       matrix:
         include:
           - php: 8.5
-          - php: "8.2"
+          - php: "8.3"
             composer: --prefer-lowest
     runs-on: ubuntu-latest
     steps:
