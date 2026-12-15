@@ -31,8 +31,7 @@ class SparseVector extends \Pgvector\SparseVector implements Castable
                     return null;
                 }
 
-                // TODO use !($value instanceof SparseVector) in 0.3.0
-                if (is_array($value) || $value instanceof \SplFixedArray) {
+                if (is_array($value) || !($value instanceof SparseVector)) {
                     $value = new SparseVector($value);
                 }
 
