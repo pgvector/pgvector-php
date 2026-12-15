@@ -59,9 +59,16 @@ class SparseVector
         ksort($map);
 
         foreach ($map as $i => $v) {
-            if ($v != 0) {
-                $this->indices[] = intval($i);
-                $this->values[] = floatval($v);
+            $index = intval($i);
+            $value = floatval($v);
+
+            if ($index < 0 || $index >= $this->dimensions) {
+                throw new \InvalidArgumentException('index out of bounds');
+            }
+
+            if ($value != 0) {
+                $this->indices[] = $index;
+                $this->values[] = $value;
             }
         }
 

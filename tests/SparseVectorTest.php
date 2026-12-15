@@ -29,6 +29,22 @@ final class SparseVectorTest extends TestCase
         $this->assertEquals([2, 4, 0, 3], array_keys($map));
     }
 
+    public function testFromMapNegativeIndex()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('index out of bounds');
+
+        new SparseVector([-1 => 0], 1);
+    }
+
+    public function testFromMapNegativeDimensions()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('negative dimensions');
+
+        new SparseVector([], -1);
+    }
+
     public function testFromString()
     {
         $embedding = new SparseVector('{1:1,3:2,5:3}/6');
