@@ -31,7 +31,7 @@ class SparseVector extends \Pgvector\SparseVector implements Castable
                     return null;
                 }
 
-                if (is_array($value) || !($value instanceof SparseVector)) {
+                if (!($value instanceof SparseVector)) {
                     $value = new SparseVector($value);
                 }
 
