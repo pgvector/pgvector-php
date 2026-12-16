@@ -6,6 +6,50 @@ use Pgvector\HalfVector;
 
 final class HalfVectorTest extends TestCase
 {
+    public function testFromString()
+    {
+        $embedding = new HalfVector('[1,2,3]');
+        $this->assertEquals(new HalfVector([1, 2, 3]), $embedding);
+    }
+
+    public function testFromStringZeroDimensions()
+    {
+        $embedding = new HalfVector('[]');
+        $this->assertEquals(new HalfVector([]), $embedding);
+    }
+
+    public function testFromStringZeroLength()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid text representation');
+
+        new HalfVector('');
+    }
+
+    public function testFromStringOpenBracket()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid text representation');
+
+        new HalfVector('{]');
+    }
+
+    public function testFromStringCloseBracket()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid text representation');
+
+        new HalfVector('[}');
+    }
+
+    public function testFromStringNonNumber()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid text representation');
+
+        new HalfVector('[a]');
+    }
+
     public function testToString()
     {
         $embedding = new HalfVector([1, 2, 3]);

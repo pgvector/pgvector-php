@@ -6,6 +6,50 @@ use Pgvector\Vector;
 
 final class VectorTest extends TestCase
 {
+    public function testFromString()
+    {
+        $embedding = new Vector('[1,2,3]');
+        $this->assertEquals(new Vector([1, 2, 3]), $embedding);
+    }
+
+    public function testFromStringZeroDimensions()
+    {
+        $embedding = new Vector('[]');
+        $this->assertEquals(new Vector([]), $embedding);
+    }
+
+    public function testFromStringZeroLength()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid text representation');
+
+        new Vector('');
+    }
+
+    public function testFromStringOpenBracket()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid text representation');
+
+        new Vector('{]');
+    }
+
+    public function testFromStringCloseBracket()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid text representation');
+
+        new Vector('[}');
+    }
+
+    public function testFromStringNonNumber()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid text representation');
+
+        new Vector('[a]');
+    }
+
     public function testToString()
     {
         $embedding = new Vector([1, 2, 3]);
