@@ -138,6 +138,12 @@ final class SparseVectorTest extends TestCase
         new SparseVector('{}/-1');
     }
 
+    public function testConstructorStringNonNumberDimensions()
+    {
+        // TODO error
+        $this->assertEquals([], new SparseVector('{}/a')->toArray());
+    }
+
     public function testConstructorInteger()
     {
         $this->expectException(InvalidArgumentException::class);
