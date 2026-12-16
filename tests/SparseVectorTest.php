@@ -80,7 +80,7 @@ final class SparseVectorTest extends TestCase
     public function testConstructorStringZeroLength()
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('malformed sparsevec literal');
+        $this->expectExceptionMessage('Invalid text representation');
 
         new SparseVector('');
     }

@@ -87,7 +87,7 @@ class SparseVector
     {
         $parts = explode('/', $value, 2);
         if (count($parts) != 2 || $parts[0][0] != '{' || $parts[0][-1] != '}') {
-            throw new \InvalidArgumentException('malformed sparsevec literal');
+            throw new \InvalidArgumentException('Invalid text representation');
         }
 
         $this->dimensions = intval($parts[1]);
@@ -98,6 +98,10 @@ class SparseVector
             $elements = explode(',', substr($parts[0], 1, -1));
             foreach ($elements as $e) {
                 $ep = explode(':', $e, 2);
+                if (count($ep) != 2) {
+                    throw new \InvalidArgumentException('Invalid text representation');
+                }
+
                 $this->indices[] = intval($ep[0]) - 1;
                 $this->values[] = floatval($ep[1]);
             }
