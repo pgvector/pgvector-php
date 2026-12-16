@@ -14,6 +14,22 @@ final class SparseVectorTest extends TestCase
         $this->assertEquals([1, 2, 3], $embedding->values());
     }
 
+    public function testConstructorArrayZeroDimensions()
+    {
+        $embedding = new SparseVector([]);
+        $this->assertEquals(0, $embedding->dimensions());
+        $this->assertEquals([], $embedding->indices());
+        $this->assertEquals([], $embedding->values());
+    }
+
+    public function testConstructorArrayNonNumber()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid float');
+
+        new SparseVector(['a']);
+    }
+
     public function testConstructorSplFixedArray()
     {
         $embedding = new SparseVector(SplFixedArray::fromArray([1, 0, 2, 0, 3, 0]));

@@ -42,6 +42,10 @@ class SparseVector
         $this->values = [];
 
         foreach ($value as $i => $v) {
+            if (!(is_float($v) || is_int($v))) {
+                 throw new \InvalidArgumentException('Invalid float');
+            }
+
             if ($v != 0) {
                 $this->indices[] = intval($i);
                 $this->values[] = floatval($v);
