@@ -37,6 +37,10 @@ class SparseVector
 
     private function fromDense(array $value): void
     {
+        if (!array_is_list($value)) {
+            throw new \InvalidArgumentException('Expected array to be a list');
+        }
+
         $this->dimensions = count($value);
         $this->indices = [];
         $this->values = [];

@@ -36,6 +36,14 @@ final class SparseVectorTest extends TestCase
         $this->assertEquals('{1:1,3:2,5:3}/6', (string) $embedding);
     }
 
+    public function testConstructorAssociativeArray()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Expected array to be a list');
+
+        new SparseVector(['a' => 1]);
+    }
+
     public function testConstructorMap()
     {
         $map = [2 => 2, 4 => 3, 0 => 1, 3 => 0];
