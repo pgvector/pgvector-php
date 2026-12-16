@@ -53,12 +53,20 @@ final class SparseVectorTest extends TestCase
         $this->assertEquals([2, 4, 0, 3], array_keys($map));
     }
 
-    public function testConstructorMapNegativeIndex()
+    public function testConstructorMapLowIndex()
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('index out of bounds');
 
         new SparseVector([-1 => 0], 1);
+    }
+
+    public function testConstructorMapHighIndex()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('index out of bounds');
+
+        new SparseVector([1 => 0], 1);
     }
 
     public function testConstructorMapNegativeDimensions()
@@ -77,17 +85,17 @@ final class SparseVectorTest extends TestCase
         $this->assertEquals([1, 2, 3], $embedding->values());
     }
 
+    public function testConstructorStringZeroElements()
+    {
+        $this->assertEquals(new SparseVector([0, 0, 0]), new SparseVector('{}/3'));
+    }
+
     public function testConstructorStringZeroLength()
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Invalid text representation');
 
         new SparseVector('');
-    }
-
-    public function testConstructorStringZero()
-    {
-        $this->assertEquals(new SparseVector([0, 0, 0]), new SparseVector('{}/3'));
     }
 
     public function testConstructorStringDimensions()
@@ -98,12 +106,20 @@ final class SparseVectorTest extends TestCase
         new SparseVector('{1:1,3:2,5:3}/6', 6);
     }
 
-    public function testConstructorStringNegativeDimensions()
+    public function testConstructorStringLowIndex()
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('negative dimensions');
+        $this->expectExceptionMessage('index out of bounds');
 
-        new SparseVector('{}/-1');
+        new SparseVector('{0:1}/1');
+    }
+
+    public function testConstructorStringHighIndex()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('index out of bounds');
+
+        new SparseVector('{2:1}/1');
     }
 
     public function testConstructorStringZeroValue()
@@ -112,6 +128,14 @@ final class SparseVectorTest extends TestCase
         $this->expectExceptionMessage('zero value');
 
         new SparseVector('{1:0}/1');
+    }
+
+    public function testConstructorStringNegativeDimensions()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('negative dimensions');
+
+        new SparseVector('{}/-1');
     }
 
     public function testConstructorInteger()
