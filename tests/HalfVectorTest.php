@@ -6,19 +6,45 @@ use Pgvector\HalfVector;
 
 final class HalfVectorTest extends TestCase
 {
-    public function testFromString()
+    public function testConstructorArray()
+    {
+        $embedding = new HalfVector([1,2,3]);
+        $this->assertEquals('[1,2,3]', (string) $embedding);
+    }
+
+    public function testConstructorArrayZeroDimensions()
+    {
+        $embedding = new HalfVector([]);
+        $this->assertEquals('[]', (string) $embedding);
+    }
+
+    public function testConstructorSplFixedArray()
+    {
+        $embedding = new HalfVector(SplFixedArray::fromArray([1, 2, 3]));
+        $this->assertEquals('[1,2,3]', (string) $embedding);
+    }
+
+    public function testConstructorAssociativeArray()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Expected array to be a list');
+
+        new HalfVector(['a' => 1]);
+    }
+
+    public function testConstructorString()
     {
         $embedding = new HalfVector('[1,2,3]');
         $this->assertEquals(new HalfVector([1, 2, 3]), $embedding);
     }
 
-    public function testFromStringZeroDimensions()
+    public function testConstructorStringZeroDimensions()
     {
         $embedding = new HalfVector('[]');
         $this->assertEquals(new HalfVector([]), $embedding);
     }
 
-    public function testFromStringZeroLength()
+    public function testConstructorStringZeroLength()
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Invalid text representation');
@@ -26,7 +52,7 @@ final class HalfVectorTest extends TestCase
         new HalfVector('');
     }
 
-    public function testFromStringOpenBracket()
+    public function testConstructorStringOpenBracket()
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Invalid text representation');
@@ -34,7 +60,7 @@ final class HalfVectorTest extends TestCase
         new HalfVector('{]');
     }
 
-    public function testFromStringCloseBracket()
+    public function testConstructorStringCloseBracket()
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Invalid text representation');
@@ -42,12 +68,36 @@ final class HalfVectorTest extends TestCase
         new HalfVector('[}');
     }
 
-    public function testFromStringNonNumber()
+    public function testConstructorStringNonNumber()
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Invalid text representation');
 
         new HalfVector('[a]');
+    }
+
+    public function testConstructorStringJson()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid text representation');
+
+        new HalfVector('{"a": 1}');
+    }
+
+    public function testConstructorStringInvalidJson()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid text representation');
+
+        new HalfVector('tru');
+    }
+
+    public function testConstructorInteger()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Expected array');
+
+        new HalfVector(1);
     }
 
     public function testToString()
@@ -60,49 +110,5 @@ final class HalfVectorTest extends TestCase
     {
         $embedding = new HalfVector([1, 2, 3]);
         $this->assertEquals([1, 2, 3], $embedding->toArray());
-    }
-
-    public function testInvalidInteger()
-    {
-        $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('Expected array');
-
-        new HalfVector(1);
-    }
-
-    public function testInvalidArray()
-    {
-        $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('Expected array to be a list');
-
-        new HalfVector(['a' => 1]);
-    }
-
-    public function testInvalidString()
-    {
-        $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('Invalid text representation');
-
-        new HalfVector('{"a": 1}');
-    }
-
-    public function testInvalidJson()
-    {
-        $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('Invalid text representation');
-
-        new HalfVector('tru');
-    }
-
-    public function testEmptyArray()
-    {
-        $embedding = new HalfVector([]);
-        $this->assertEquals('[]', (string) $embedding);
-    }
-
-    public function testSplFixedArray()
-    {
-        $embedding = new HalfVector(SplFixedArray::fromArray([1, 2, 3]));
-        $this->assertEquals('[1,2,3]', (string) $embedding);
     }
 }

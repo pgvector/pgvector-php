@@ -6,7 +6,7 @@ use Pgvector\SparseVector;
 
 final class SparseVectorTest extends TestCase
 {
-    public function testFromDense()
+    public function testConstructorArray()
     {
         $embedding = new SparseVector([1, 0, 2, 0, 3, 0]);
         $this->assertEquals(6, $embedding->dimensions());
@@ -14,13 +14,13 @@ final class SparseVectorTest extends TestCase
         $this->assertEquals([1, 2, 3], $embedding->values());
     }
 
-    public function testFromDenseSplFixedArray()
+    public function testConstructorSplFixedArray()
     {
         $embedding = new SparseVector(SplFixedArray::fromArray([1, 0, 2, 0, 3, 0]));
         $this->assertEquals('{1:1,3:2,5:3}/6', (string) $embedding);
     }
 
-    public function testFromMap()
+    public function testConstructorMap()
     {
         $map = [2 => 2, 4 => 3, 0 => 1, 3 => 0];
         $embedding = new SparseVector($map, 6);
@@ -29,7 +29,7 @@ final class SparseVectorTest extends TestCase
         $this->assertEquals([2, 4, 0, 3], array_keys($map));
     }
 
-    public function testFromMapNegativeIndex()
+    public function testConstructorMapNegativeIndex()
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('index out of bounds');
@@ -37,7 +37,7 @@ final class SparseVectorTest extends TestCase
         new SparseVector([-1 => 0], 1);
     }
 
-    public function testFromMapNegativeDimensions()
+    public function testConstructorMapNegativeDimensions()
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('negative dimensions');
@@ -45,7 +45,7 @@ final class SparseVectorTest extends TestCase
         new SparseVector([], -1);
     }
 
-    public function testFromString()
+    public function testConstructorString()
     {
         $embedding = new SparseVector('{1:1,3:2,5:3}/6');
         $this->assertEquals(6, $embedding->dimensions());
@@ -53,7 +53,7 @@ final class SparseVectorTest extends TestCase
         $this->assertEquals([1, 2, 3], $embedding->values());
     }
 
-    public function testFromStringZeroLength()
+    public function testConstructorStringZeroLength()
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('malformed sparsevec literal');
@@ -61,12 +61,12 @@ final class SparseVectorTest extends TestCase
         new SparseVector('');
     }
 
-    public function testFromStringZero()
+    public function testConstructorStringZero()
     {
         $this->assertEquals(new SparseVector([0, 0, 0]), new SparseVector('{}/3'));
     }
 
-    public function testFromStringDimensions()
+    public function testConstructorStringDimensions()
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Extra argument');
@@ -74,7 +74,7 @@ final class SparseVectorTest extends TestCase
         new SparseVector('{1:1,3:2,5:3}/6', 6);
     }
 
-    public function testFromStringNegativeDimensions()
+    public function testConstructorStringNegativeDimensions()
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('negative dimensions');
@@ -82,7 +82,7 @@ final class SparseVectorTest extends TestCase
         new SparseVector('{}/-1');
     }
 
-    public function testFromStringZeroValue()
+    public function testConstructorStringZeroValue()
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('zero value');
@@ -90,7 +90,7 @@ final class SparseVectorTest extends TestCase
         new SparseVector('{1:0}/1');
     }
 
-    public function testInvalidInteger()
+    public function testConstructorInteger()
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Expected array');
