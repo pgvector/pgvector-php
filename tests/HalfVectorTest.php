@@ -65,7 +65,7 @@ final class HalfVectorTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Invalid text representation');
 
-        new HalfVector('{]');
+        new HalfVector('{1]');
     }
 
     public function testConstructorStringCloseBracket()
@@ -73,7 +73,7 @@ final class HalfVectorTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Invalid text representation');
 
-        new HalfVector('[}');
+        new HalfVector('[1}');
     }
 
     public function testConstructorStringNonNumber()

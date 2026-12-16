@@ -65,7 +65,7 @@ final class VectorTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Invalid text representation');
 
-        new Vector('{]');
+        new Vector('{1]');
     }
 
     public function testConstructorStringCloseBracket()
@@ -73,7 +73,7 @@ final class VectorTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Invalid text representation');
 
-        new Vector('[}');
+        new Vector('[1}');
     }
 
     public function testConstructorStringNonNumber()

@@ -106,6 +106,22 @@ final class SparseVectorTest extends TestCase
         new SparseVector('{1:1,3:2,5:3}/6', 6);
     }
 
+    public function testConstructorStringOpenBrace()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid text representation');
+
+        new SparseVector('[1:1}/6');
+    }
+
+    public function testConstructorStringCloseBrace()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid text representation');
+
+        new SparseVector('{1:1]/6');
+    }
+
     public function testConstructorStringLowIndex()
     {
         $this->expectException(InvalidArgumentException::class);
