@@ -18,6 +18,14 @@ final class VectorTest extends TestCase
         $this->assertEquals('[]', (string) $embedding);
     }
 
+    public function testConstructorArrayNonNumber()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid float');
+
+        new Vector(['a']);
+    }
+
     public function testConstructorSplFixedArray()
     {
         $embedding = new Vector(SplFixedArray::fromArray([1, 2, 3]));

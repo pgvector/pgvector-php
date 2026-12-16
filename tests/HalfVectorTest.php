@@ -18,6 +18,14 @@ final class HalfVectorTest extends TestCase
         $this->assertEquals('[]', (string) $embedding);
     }
 
+    public function testConstructorArrayNonNumber()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid float');
+
+        new HalfVector(['a']);
+    }
+
     public function testConstructorSplFixedArray()
     {
         $embedding = new HalfVector(SplFixedArray::fromArray([1, 2, 3]));

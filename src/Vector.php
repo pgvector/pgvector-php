@@ -32,6 +32,12 @@ class Vector
             }
         }
 
+        foreach ($value as $v) {
+            if (!(is_float($v) || is_int($v))) {
+                 throw new \InvalidArgumentException('Invalid float');
+            }
+        }
+
         $this->value = $value;
     }
 
