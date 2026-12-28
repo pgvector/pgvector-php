@@ -157,7 +157,7 @@ final class SparseVectorTest extends TestCase
     public function testConstructorStringNonNumberDimensions()
     {
         // TODO error
-        $this->assertEquals([], new SparseVector('{}/a')->toArray());
+        $this->assertEquals([], (new SparseVector('{}/a'))->toArray());
     }
 
     public function testConstructorInteger()
