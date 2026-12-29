@@ -92,6 +92,22 @@ final class VectorTest extends TestCase
         new Vector('{"a": 1}');
     }
 
+    public function testConstructorStringEmptyObject()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid text representation');
+
+        new Vector('{}');
+    }
+
+    public function testConstructorStringObjectWithNumericKeys()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid text representation');
+
+        new Vector('{"0": 1, "1": 2}');
+    }
+
     public function testConstructorStringInvalidJson()
     {
         $this->expectException(InvalidArgumentException::class);

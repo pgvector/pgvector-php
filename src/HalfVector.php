@@ -10,12 +10,12 @@ class HalfVector
     {
         if (is_string($value)) {
             try {
-                $value = json_decode($value, true, 2, JSON_THROW_ON_ERROR);
+                $value = json_decode($value, false, 2, JSON_THROW_ON_ERROR);
             } catch (\Exception $e) {
                 // do nothing
             }
 
-            if (!is_array($value) || !array_is_list($value)) {
+            if (!is_array($value)) {
                 throw new \InvalidArgumentException('Invalid text representation');
             }
         } else {

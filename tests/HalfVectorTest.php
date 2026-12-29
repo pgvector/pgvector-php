@@ -92,6 +92,22 @@ final class HalfVectorTest extends TestCase
         new HalfVector('{"a": 1}');
     }
 
+    public function testConstructorStringEmptyObject()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid text representation');
+
+        new HalfVector('{}');
+    }
+
+    public function testConstructorStringObjectWithNumericKeys()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid text representation');
+
+        new HalfVector('{"0": 1, "1": 2}');
+    }
+
     public function testConstructorStringInvalidJson()
     {
         $this->expectException(InvalidArgumentException::class);
