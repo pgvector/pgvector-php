@@ -36,9 +36,11 @@ trait HasNeighbors
         $neighborDistance = $distance == Distance::InnerProduct ? "($order) * -1" : $order;
         $vector = is_array($value) ? new Vector($value) : $value;
 
-        // ideally preserve existing select, but does not appear to be a way to get columns
-        $query->select()
-            ->selectRaw("$neighborDistance AS neighbor_distance", [$vector])
+        if ($query->getQuery()->columns === null) {
+            $query->select();
+        }
+
+        $query->selectRaw("$neighborDistance AS neighbor_distance", [$vector])
             ->withCasts(['neighbor_distance' => 'double'])
             ->whereNotNull($column)
             ->orderByRaw($order, [$vector]);
