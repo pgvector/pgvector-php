@@ -1,5 +1,6 @@
 ## 0.3.0 (unreleased)
 
+- Updated `nearestNeighbors` method to preserve existing select
 - Improved validation for `SparseVector`
 - Fixed parsing for zero sparse vectors
 - Dropped support for PHP < 8.3
