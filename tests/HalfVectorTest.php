@@ -89,7 +89,7 @@ final class HalfVectorTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Invalid text representation');
 
-        new HalfVector('{"a": 1}');
+        new HalfVector('{"0": 1}');
     }
 
     public function testConstructorStringInvalidJson()

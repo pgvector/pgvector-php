@@ -89,7 +89,7 @@ final class VectorTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Invalid text representation');
 
-        new Vector('{"a": 1}');
+        new Vector('{"0": 1}');
     }
 
     public function testConstructorStringInvalidJson()
