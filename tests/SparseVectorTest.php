@@ -1,5 +1,6 @@
 <?php
 
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 
 use Pgvector\SparseVector;
@@ -154,10 +155,26 @@ final class SparseVectorTest extends TestCase
         new SparseVector('{}/-1');
     }
 
-    public function testConstructorStringNonNumberDimensions()
+    #[TestWith(['{}/a'])]
+    #[TestWith(['{1:1}/2.5'])]
+    #[TestWith(['{1:2}/3/4'])]
+    #[TestWith(['{1.5:2}/3'])]
+    #[TestWith(['{1:2:3}/3'])]
+    #[TestWith(['{1:2oops}/3'])]
+    #[TestWith(['{1:1e999}/3'])]
+    #[TestWith(['{1}/3'])]
+    public function testConstructorStringInvalidNumber($value)
     {
-        // TODO error
-        $this->assertEquals([], (new SparseVector('{}/a'))->toArray());
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid text representation');
+
+        new SparseVector($value);
+    }
+
+    public function testConstructorStringNumericFormats()
+    {
+        $embedding = new SparseVector('{ +01 : -1.25e+1, 3:.5}/03');
+        $this->assertEquals([-12.5, 0, 0.5], $embedding->toArray());
     }
 
     public function testConstructorInteger()
