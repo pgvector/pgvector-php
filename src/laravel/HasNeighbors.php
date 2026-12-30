@@ -49,6 +49,9 @@ trait HasNeighbors
     public function nearestNeighbors(string $column, Distance $distance): Builder
     {
         $id = $this->getKey();
+        if ($this->exists && is_null($id)) {
+            throw new MissingAttributeException($this, $this->getKeyName());
+        }
         if (!array_key_exists($column, $this->attributes)) {
             throw new MissingAttributeException($this, $column);
         }
