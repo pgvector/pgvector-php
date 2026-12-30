@@ -263,6 +263,20 @@ final class LaravelTest extends TestCase
         $this->assertEqualsWithDelta([1, 3], $neighbors->pluck('neighbor_distance')->toArray(), 0.00001);
     }
 
+    public function testNullVector()
+    {
+        $this->createItems();
+        Item::create(['id' => 4, 'embedding' => null]);
+        $item = Item::find(4);
+        $this->assertEmpty($item->nearestNeighbors('embedding', Distance::L2)->get());
+    }
+
+    public function testNullVectorScope()
+    {
+        $this->createItems();
+        $this->assertEmpty(Item::query()->nearestNeighbors('embedding', null, Distance::L2)->get());
+    }
+
     public function testSelect()
     {
         $this->createItems();
