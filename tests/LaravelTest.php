@@ -289,6 +289,16 @@ final class LaravelTest extends TestCase
         $item->nearestNeighbors('factors', Distance::L2);
     }
 
+    public function testMissingPrimaryKey()
+    {
+        $this->createItems();
+        $item = Item::select('embedding')->findOrFail(1);
+
+        $this->expectException(MissingAttributeException::class);
+        $this->expectExceptionMessage('The attribute [id] either does not exist or was not retrieved for model [Item].');
+        $item->nearestNeighbors('embedding', Distance::L2);
+    }
+
     public function testInvalidDistance()
     {
         $this->expectException(TypeError::class);
