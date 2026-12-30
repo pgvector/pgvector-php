@@ -66,14 +66,16 @@ class SparseVector
         // okay to update in-place since parameter is not a reference
         ksort($map);
 
-        foreach ($map as $i => $v) {
-            $index = intval($i);
-            $value = floatval($v);
+        foreach ($map as $index => $v) {
+            if (!is_int($index)) {
+                throw new \InvalidArgumentException('expected integer index');
+            }
 
             if ($index < 0 || $index >= $this->dimensions) {
                 throw new \InvalidArgumentException('index out of bounds');
             }
 
+            $value = floatval($v);
             if ($value != 0) {
                 $this->indices[] = $index;
                 $this->values[] = $value;

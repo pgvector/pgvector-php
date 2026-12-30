@@ -53,6 +53,22 @@ final class SparseVectorTest extends TestCase
         $this->assertEquals([2, 4, 0, 3], array_keys($map));
     }
 
+    public function testConstructorMapStringIndex()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('expected integer index');
+
+        new SparseVector(['topic' => 2], 3);
+    }
+
+    public function testConstructorMapFractionalIndex()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('expected integer index');
+
+        new SparseVector(['1.5' => 3], 3);
+    }
+
     public function testConstructorMapLowIndex()
     {
         $this->expectException(InvalidArgumentException::class);
