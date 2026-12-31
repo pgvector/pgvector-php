@@ -34,7 +34,7 @@ class Vector
 
         foreach ($value as $v) {
             if (!(is_float($v) || is_int($v))) {
-                 throw new \InvalidArgumentException('Invalid float');
+                throw new \InvalidArgumentException('Invalid float');
             }
         }
 
