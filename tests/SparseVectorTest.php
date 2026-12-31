@@ -69,6 +69,14 @@ final class SparseVectorTest extends TestCase
         new SparseVector([1 => 0], 1);
     }
 
+    public function testConstructorMapNonNumberIndex()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('index must be integer');
+
+        new SparseVector(['a' => 0], 1);
+    }
+
     public function testConstructorMapNegativeDimensions()
     {
         $this->expectException(InvalidArgumentException::class);
