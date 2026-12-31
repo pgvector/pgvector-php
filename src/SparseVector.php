@@ -71,6 +71,10 @@ class SparseVector
                 throw new \InvalidArgumentException('index must be integer');
             }
 
+            if (!is_numeric($v)) {
+                throw new \InvalidArgumentException('Invalid float');
+            }
+
             $value = floatval($v);
 
             if ($index < 0 || $index >= $this->dimensions) {

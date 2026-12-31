@@ -53,6 +53,28 @@ final class SparseVectorTest extends TestCase
         $this->assertEquals([2, 4, 0, 3], array_keys($map));
     }
 
+    public function testConstructorMapNonNumber()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid float');
+
+        new SparseVector([0 => 1, 2 => '2oops'], 3);
+    }
+
+    public function testConstructorMapNullValue()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid float');
+
+        new SparseVector([0 => null], 1);
+    }
+
+    public function testConstructorMapNumericString()
+    {
+        $embedding = new SparseVector([1 => '-1.25e1'], 2);
+        $this->assertEquals([0, -12.5], $embedding->toArray());
+    }
+
     public function testConstructorMapLowIndex()
     {
         $this->expectException(InvalidArgumentException::class);
