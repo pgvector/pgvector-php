@@ -47,7 +47,7 @@ class SparseVector
 
         foreach ($value as $i => $v) {
             if (!(is_float($v) || is_int($v))) {
-                 throw new \InvalidArgumentException('Invalid float');
+                throw new \InvalidArgumentException('Invalid float');
             }
 
             if ($v != 0) {
