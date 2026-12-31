@@ -40,6 +40,10 @@ trait HasNeighbors
             $query->select();
         }
 
+        if (is_null($value)) {
+            $query->whereRaw('false');
+        }
+
         $query->selectRaw("$neighborDistance AS neighbor_distance", [$vector])
             ->withCasts(['neighbor_distance' => 'double'])
             ->whereNotNull($column)
