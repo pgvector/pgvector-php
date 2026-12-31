@@ -97,7 +97,7 @@ class SparseVector
             throw new \InvalidArgumentException('Invalid text representation');
         }
 
-        $this->dimensions = intval($parts[1]);
+        $this->dimensions = $this->parseInteger($parts[1]);
         $this->indices = [];
         $this->values = [];
 
@@ -105,16 +105,26 @@ class SparseVector
             $elements = explode(',', substr($parts[0], 1, -1));
             foreach ($elements as $e) {
                 $ep = explode(':', $e, 2);
-                if (count($ep) != 2) {
+                $number = filter_var($ep[1] ?? '', FILTER_VALIDATE_FLOAT);
+                if ($number === false) {
                     throw new \InvalidArgumentException('Invalid text representation');
                 }
 
-                $this->indices[] = intval($ep[0]) - 1;
-                $this->values[] = floatval($ep[1]);
+                $this->indices[] = $this->parseInteger($ep[0]) - 1;
+                $this->values[] = $number;
             }
         }
 
         $this->validate();
+    }
+
+    private function parseInteger(string $value): int
+    {
+        if (!preg_match('/\A\s*[+-]?[0-9]+\s*\z/', $value)) {
+            throw new \InvalidArgumentException('Invalid text representation');
+        }
+
+        return intval($value);
     }
 
     public function __toString(): string
