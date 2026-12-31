@@ -77,6 +77,14 @@ final class SparseVectorTest extends TestCase
         new SparseVector(['a' => 0], 1);
     }
 
+    public function testConstructorMapNonNumberValue()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid float');
+
+        new SparseVector([0 => 'a'], 1);
+    }
+
     public function testConstructorMapNegativeDimensions()
     {
         $this->expectException(InvalidArgumentException::class);
