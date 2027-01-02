@@ -18,10 +18,20 @@ class PgvectorSetup
 
     private static function addTypes(): void
     {
-        Type::addType('vector', 'Pgvector\Doctrine\VectorType');
-        Type::addType('halfvec', 'Pgvector\Doctrine\HalfVectorType');
-        Type::addType('bit', 'Pgvector\Doctrine\BitType');
-        Type::addType('sparsevec', 'Pgvector\Doctrine\SparseVectorType');
+        $types = [
+            'vector' => VectorType::class,
+            'halfvec' => HalfVectorType::class,
+            'bit' => BitType::class,
+            'sparsevec' => SparseVectorType::class,
+        ];
+
+        $registry = Type::getTypeRegistry();
+        foreach ($types as $name => $class) {
+            if ($registry->has($name) && $registry->get($name)::class === $class) {
+                continue;
+            }
+            Type::addType($name, $class);
+        }
     }
 
     private static function registerTypeMapping(AbstractPlatform $platform): void

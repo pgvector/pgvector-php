@@ -20,7 +20,7 @@ final class DoctrineTest extends TestCase
 {
     private static $em;
 
-    public static function setUpBeforeClass(): void
+    private static function createEntityManager(): EntityManager
     {
         $config = ORMSetup::createAttributeMetadataConfiguration(
             paths: [__DIR__ . '/models'],
@@ -32,7 +32,12 @@ final class DoctrineTest extends TestCase
             'dbname' => 'pgvector_php_test'
         ], $config);
 
-        $entityManager = new EntityManager($connection, $config);
+        return new EntityManager($connection, $config);
+    }
+
+    public static function setUpBeforeClass(): void
+    {
+        $entityManager = self::createEntityManager();
         $entityManager->getConnection()->executeStatement('CREATE EXTENSION IF NOT EXISTS vector');
         PgvectorSetup::registerTypes($entityManager);
 
@@ -53,6 +58,16 @@ final class DoctrineTest extends TestCase
     {
         self::$em->getConnection()->executeStatement('TRUNCATE doctrine_items RESTART IDENTITY');
         self::$em->clear();
+    }
+
+    public function testSecondEntityManager()
+    {
+        $em = self::createEntityManager();
+        PgvectorSetup::registerTypes($em);
+
+        $platform = $em->getConnection()->getDatabasePlatform();
+        $this->assertSame('vector', $platform->getDoctrineTypeMapping('vector'));
+        $this->assertSame(Pgvector\Doctrine\L2Distance::class, $em->getConfiguration()->getCustomNumericFunction('l2_distance'));
     }
 
     public function testTypes()
